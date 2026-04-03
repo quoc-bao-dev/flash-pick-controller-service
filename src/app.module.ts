@@ -7,6 +7,7 @@ import { DatabaseModule } from './infrastructure/database/prisma.module';
 import { CacheModule } from './infrastructure/cache/redis.module';
 import { HealthModule } from './infrastructure/health/health.module';
 import { ExampleModule } from './example/example.module';
+import { PcWorkerModule } from './pc-worker/pc-worker.module';
 import { CorrelationIdMiddleware } from './common/middleware/correlation-id.middleware';
 
 @Module({
@@ -16,6 +17,7 @@ import { CorrelationIdMiddleware } from './common/middleware/correlation-id.midd
     CacheModule,
     HealthModule,
     ExampleModule,
+    PcWorkerModule,
     LoggerModule.forRoot({
       pinoHttp: {
         level: process.env.NODE_ENV !== 'production' ? 'debug' : 'info',

@@ -1,0 +1,17 @@
+// 1. Quản lý máy thực thi (PC Worker / GEM Login)
+model PcWorker {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  ip        String   // IP tĩnh để CS gọi hook
+  port      Int      @default(3000)
+  status    WorkerStatus @default(OFFLINE)
+  version   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum WorkerStatus {
+  ONLINE
+  OFFLINE
+  BUSY
+}
